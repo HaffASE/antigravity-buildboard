@@ -1,0 +1,12 @@
+{
+  "name": "buildboard",
+  "displayName": "Buildboard",
+  "version": "0.2.0",
+  "description": "Open-source Draw.io spatial diagram whiteboard and two-scope Markdown card library for architectural mapping, research, and Antigravity agent workflows.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Открой Buildboard и построй архитектурную Draw.io-диаграмму этого проекта с привязанными карточками",
+    "Создай новую Draw.io доску для разбора auth-flow и свяжи ключевые сервисы ортогональными стрелками",
+    "Проверь текущую диаграмму Buildboard на ошибки и обнови Markdown-карточки"
+  ]
+}

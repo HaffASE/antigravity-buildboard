@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.buildboard/
+.codex-*.md
+.DS_Store
+*.log
+*.tmp
+*.lock

@@ -1,0 +1,35 @@
+Third-Party Open-Source Notices
+=================================
+
+Antigravity Buildboard Plugin is licensed under the MIT License.
+The distributed bundle includes the following permissive open-source packages:
+
+1. @modelcontextprotocol/server, @modelcontextprotocol/client, @modelcontextprotocol/core
+   License: Apache-2.0
+   Source: https://github.com/modelcontextprotocol/typescript-sdk
+
+2. @modelcontextprotocol/ext-apps
+   License: MIT
+   Source: https://github.com/modelcontextprotocol/ext-apps
+
+3. react, react-dom
+   License: MIT
+   Source: https://github.com/facebook/react
+
+4. marked
+   License: MIT
+   Source: https://github.com/markedjs/marked
+
+5. zod
+   License: MIT
+   Source: https://github.com/colinhacks/zod
+
+External Diagram Editor Integration
+-----------------------------------
+Buildboard embeds draw.io in Embed Mode (`proto=json`, `compressXml: false`, `lockdown=1`):
+- Core open-source draw.io repository: Apache-2.0 (https://github.com/jgraph/drawio)
+- Default embed origin: https://embed.diagrams.net (configurable via BUILDBOARD_DRAWIO_ORIGIN
+  for self-hosted local/private draw.io deployments).
+- Diagrams, Markdown cards, and run records are persisted locally in `<workspace>/.buildboard/`
+  and `${PLUGIN_DATA}/`. When using the hosted default origin, diagram XML is processed inside
+  the embedded browser iframe served by that origin.
