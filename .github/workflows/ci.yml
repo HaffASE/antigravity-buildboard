@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Typecheck, Test & Package (Node 22)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 12
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Typecheck (UI + Server)
+        run: pnpm run typecheck
+
+      - name: Run test suite
+        run: pnpm test
+
+      - name: Package plugin bundle & verify archive
+        run: pnpm run package-plugin
+
+      - name: Verify bundle invariants
+        run: |
+          node -e '
+            const fs = require("node:fs");
+            const html = fs.readFileSync("release/buildboard/dist/app.html", "utf8");
+            const bytes = Buffer.byteLength(html, "utf8");
+            if (bytes > 750 * 1024) {
+              throw new Error(`app.html regression: ${bytes} bytes > 750 KiB target`);
+            }
+            if (html.includes("Buffer.byteLength")) {
+              throw new Error("Browser bundle must not reference Node Buffer.byteLength");
+            }
+            console.log(`Verified app.html (${(bytes / 1024).toFixed(1)} KiB)`);
+          '
+          unzip -t release/buildboard.zip

@@ -1,6 +1,6 @@
 {
   "name": "antigravity-buildboard-plugin",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Open-source (MIT; MIT/Apache-2.0 runtime deps) Draw.io-powered spatial diagram whiteboard & Markdown card library as an Antigravity Plugin + MCP App.",
   "license": "MIT",
   "private": true,
@@ -15,6 +15,7 @@
     "build": "pnpm run clean && pnpm run build:server && pnpm run build:ui",
     "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.server.json --noEmit",
     "test": "pnpm run clean && pnpm run build:server && node --test dist/test/*.test.js",
+    "package-plugin": "pnpm run build && node scripts/package-plugin.mjs",
     "install-plugin": "pnpm run build && node scripts/install-plugin.mjs"
   },
   "dependencies": {

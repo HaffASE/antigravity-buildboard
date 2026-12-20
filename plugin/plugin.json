@@ -1,8 +1,15 @@
 {
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "buildboard",
   "displayName": "Buildboard",
   "version": "0.2.0",
   "description": "Open-source Draw.io spatial diagram whiteboard and two-scope Markdown card library for architectural mapping, research, and Antigravity agent workflows.",
+  "author": {
+    "name": "Sergei Kustikov",
+    "url": "https://github.com/HaffASE"
+  },
+  "homepage": "https://github.com/HaffASE/antigravity-buildboard",
+  "repository": "https://github.com/HaffASE/antigravity-buildboard",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
     "Открой Buildboard и построй архитектурную Draw.io-диаграмму этого проекта с привязанными карточками",

@@ -13,9 +13,10 @@
   </p>
 
   <p>
+    <a href="https://github.com/HaffASE/antigravity-buildboard/actions/workflows/ci.yml"><img src="https://github.com/HaffASE/antigravity-buildboard/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+    <a href="https://github.com/HaffASE/antigravity-buildboard/releases"><img src="https://img.shields.io/github/v/release/HaffASE/antigravity-buildboard?label=Release&color=10B981" alt="Release" /></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT" /></a>
     <img src="https://img.shields.io/badge/Node-%3E%3D22-339933?logo=node.js&logoColor=white" alt="Node >= 22" />
-    <img src="https://img.shields.io/badge/TypeScript-5.8-3178C6?logo=typescript&logoColor=white" alt="TypeScript 5.8" />
     <img src="https://img.shields.io/badge/MCP%20Apps-SEP--1865-7C3AED" alt="MCP Apps SEP-1865" />
     <img src="https://img.shields.io/badge/Engine-Draw.io-F08705" alt="Draw.io" />
   </p>
@@ -90,10 +91,29 @@ flowchart LR
 
 ### Prerequisites
 - **Node.js** `>= 22.0.0`
-- **pnpm** `>= 10` (or `12+`)
-- **Google Antigravity** (App `v2.34.0+` for interactive MCP Apps)
+- **Google Antigravity** (App `v2.34.0+` for interactive MCP Apps, or Antigravity CLI `agy`)
 
-### Install Plugin
+### Option 1 — One-Command Install (Recommended, No Build Required)
+Downloads the latest prebuilt release bundle, verifies its SHA-256 checksum, validates with `agy plugin validate --strict` (when available), and installs atomically into `~/.gemini/config/plugins/buildboard/`:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/HaffASE/antigravity-buildboard/main/install.sh | bash
+```
+
+To install a specific version:
+```bash
+curl -fsSL https://raw.githubusercontent.com/HaffASE/antigravity-buildboard/main/install.sh | bash -s -- v0.2.0
+```
+
+### Option 2 — Install via `agy plugin install` from Release Archive
+```bash
+curl -fsSLO https://github.com/HaffASE/antigravity-buildboard/releases/latest/download/buildboard.zip
+unzip buildboard.zip -d buildboard
+agy plugin validate --strict ./buildboard
+agy plugin install ./buildboard
+```
+
+### Option 3 — Build & Install from Source
 ```bash
 git clone https://github.com/HaffASE/antigravity-buildboard.git
 cd antigravity-buildboard
@@ -101,12 +121,7 @@ pnpm install
 pnpm run install-plugin
 ```
 
-The installer bundles `dist/server.mjs` (`esbuild`) and `dist/app.html` (`vite-plugin-singlefile`, ~540 KiB) and installs the plugin atomically into:
-```text
-~/.gemini/config/plugins/buildboard/
-```
-
-Antigravity discovers plugins in `~/.gemini/config/plugins/` automatically. Open **Buildboard** from the side pane **`+`** menu or left sidebar, or ask the agent:
+Antigravity discovers `~/.gemini/config/plugins/buildboard/` automatically. Open **Buildboard** from the side pane **`+`** menu or left sidebar, or ask the agent:
 
 ```text
 /canvas map the current project architecture
@@ -186,6 +201,7 @@ pnpm install              # Install dependencies
 pnpm run typecheck        # Type-check UI and server (0 errors)
 pnpm test                 # Run unit, 2-process CAS lock, XML, XSS, and MCP integration tests
 pnpm run build            # Clean build of server + single-file MCP App HTML
+pnpm run package-plugin   # Build & package release/buildboard-v<ver>.zip + SHA256SUMS.txt
 pnpm run install-plugin   # Build & atomically install into ~/.gemini/config/plugins/buildboard/
 ```
 
